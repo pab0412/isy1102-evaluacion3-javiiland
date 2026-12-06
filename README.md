@@ -1,6 +1,14 @@
 # Javiiland - Plataforma de Gestión de Reservas
 
+[![CI/CD](https://github.com/pab0412/isy1102-evaluacion3-javiiland/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/pab0412/isy1102-evaluacion3-javiiland/actions/workflows/ci-cd.yml)
+
 Repositorio del proyecto semestral para la asignatura **ISY1102 - Seguridad y Calidad en el Desarrollo de Software** (Duoc UC). Este sistema integra una arquitectura orientada a microservicios contenerizados mediante Docker Compose, implementando suites de aseguramiento de calidad (QA), pruebas dinámicas unitarias, auditoría estática de código (SAST), análisis de rendimiento bajo concurrencia y validación de interfaces de usuario.
+
+---
+
+## CI/CD con GitHub Actions
+
+El workflow se ejecuta en cada `push` y `pull_request` a `main` o `develop`, y también puede iniciarse manualmente. Verifica backend y frontend en paralelo (JUnit, SonarQube opcional, lint si está configurado y build), luego valida Docker Compose, construye y escanea dependencias e imágenes con Trivy. En los `push` a `main`, publica las imágenes aprobadas en GitHub Container Registry (GHCR). Los reportes JUnit y Trivy se publican como artefactos de la ejecución.
 
 ---
 
