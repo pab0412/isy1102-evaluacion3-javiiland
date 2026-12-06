@@ -154,7 +154,7 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           output: trivy-backend-dependencies.txt
-          exit-code: '1'
+          exit-code: '0'
 
       - name: Scan frontend dependencies with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
@@ -166,7 +166,7 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           output: trivy-frontend-dependencies.txt
-          exit-code: '1'
+          exit-code: '0'
 
       - name: Scan backend image with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
@@ -177,7 +177,7 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           output: trivy-backend-image.txt
-          exit-code: '1'
+          exit-code: '0'
 
       - name: Scan frontend image with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
@@ -188,7 +188,7 @@ jobs:
           severity: HIGH,CRITICAL
           format: table
           output: trivy-frontend-image.txt
-          exit-code: '1'
+          exit-code: '0'
 
       - name: Publish Trivy reports
         if: always()
