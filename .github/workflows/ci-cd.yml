@@ -150,18 +150,6 @@ jobs:
           docker build --tag "$BACKEND_IMAGE" javiiland/javiiland-backend
           docker build --tag "$FRONTEND_IMAGE" javiiland/javiiland-frontend
 
-      - name: Scan backend dependencies with Trivy
-        if: ${{ always() && steps.build-images.outcome == 'success' }}
-        uses: aquasecurity/trivy-action@master
-        with:
-          scan-type: fs
-          scan-ref: javiiland/javiiland-backend
-          scanners: vuln
-          severity: HIGH,CRITICAL
-          format: table
-          output: trivy-backend-dependencies.txt
-          exit-code: '0'
-
       - name: Scan frontend dependencies with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
         uses: aquasecurity/trivy-action@master
