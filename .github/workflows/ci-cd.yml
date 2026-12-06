@@ -152,7 +152,7 @@ jobs:
 
       - name: Scan backend dependencies with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
           scan-ref: javiiland/javiiland-backend
@@ -164,7 +164,7 @@ jobs:
 
       - name: Scan frontend dependencies with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@master
         with:
           scan-type: fs
           scan-ref: javiiland/javiiland-frontend
@@ -176,7 +176,7 @@ jobs:
 
       - name: Scan backend image with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: javiiland-backend:ci
           scanners: vuln
@@ -187,7 +187,7 @@ jobs:
 
       - name: Scan frontend image with Trivy
         if: ${{ always() && steps.build-images.outcome == 'success' }}
-        uses: aquasecurity/trivy-action@0.36.0
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: javiiland-frontend:ci
           scanners: vuln
